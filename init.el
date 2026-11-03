@@ -70,7 +70,10 @@
 ;; enable lsp as a backend for flycheck
 (require 'lsp-diagnostics)
 (lsp-diagnostics-flycheck-enable)
-(use-package magit :ensure t)
+(use-package magit :ensure t
+  :config (setq magit-diff-refine-hunk 'all
+                magit-diff-fontify-hunk 'all
+                magit-diff-use-indicator-faces t))
 (use-package magit-lfs :ensure t :pin melpa)
 (when (eql system-type 'gnu/linux)
   (use-package magit-todos :ensure t)
