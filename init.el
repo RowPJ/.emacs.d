@@ -82,6 +82,7 @@
 (use-package multiple-cursors :ensure t)
 (use-package ace-mc :ensure t)
 (use-package modus-themes :ensure t)
+(use-package modus-vague :ensure t)
 (defvar user-roam-directory (file-name-as-directory"~/Sync/org-roam/") "Directory to store org-roam files in.")
 (when (not (mkdir user-roam-directory t))
   (message (concat "Created org-roam directory " user-roam-directory ".")))
