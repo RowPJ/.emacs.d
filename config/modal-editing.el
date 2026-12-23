@@ -114,6 +114,7 @@
                  ;; navigation commands override log and drop on k and
                  ;; l)
                  (add-hook 'occur-mode-hook (lambda () (meow-mode -1)))
+                 (add-hook 'vterm-mode-hook (lambda () (meow-mode -1)))
                  (add-hook 'Buffer-menu-mode-hook (lambda () (meow-mode -1)))
                  (add-hook 'pdf-view-mode-hook (lambda () (meow-mode -1)))
                  (add-hook 'doom-mode-hook (lambda () (meow-mode -1)))
