@@ -101,13 +101,46 @@
   :config (progn (setq key-chord-two-keys-delay 0.05) ;default is 0.1 seconds, we use 0.05 seconds.
                  (key-chord-mode 1)))
 
+;; open keys for meow things:
+;; h
+;; j
+;; k
+;; ;
+;; z
+;; x
+;; m
+;; q
+;; i
+;; o
+
+(defun register-meow-things ()
+  ;; angle brackets (a)
+  (meow-thing-register 'angle '(pair ("<") (">")) '(pair ("<") (">")))
+  (add-to-list 'meow-char-thing-table '(?a . angle))
+  ;; whitespace (SPC)
+  (meow-thing-register 'whitespace
+                       '(syntax . "-")
+                       '(syntax . "-"))
+  (add-to-list 'meow-char-thing-table '(?\s . whitespace))
+  ;; urls (u)
+  (meow-thing-register 'url 'url 'url)
+  (add-to-list 'meow-char-thing-table '(?u . url))
+  ;; backticks (`)
+  (meow-thing-register 'backtick '(pair ("`") ("`")) '(pair ("`") ("`")))
+  (add-to-list 'meow-char-thing-table '(?` . backtick))
+  ;; file names / paths (f)
+  (meow-thing-register 'filename 'filename 'filename)
+  (add-to-list 'meow-char-thing-table '(?f . filename))
+  ;; numbers (n)
+  (meow-thing-register 'number 'number 'number)
+  (add-to-list 'meow-char-thing-table '(?n . number)))
+
 (use-package meow
   :ensure t
   :config (progn (meow-setup)
                  (meow-global-mode)
                  (key-chord-define meow-insert-state-keymap "fd" #'meow-insert-exit)
-                 (add-to-list 'meow-char-thing-table '(?u . url))
-                 (add-to-list 'meow-char-thing-table '(?\s . whitespace))
+                 (register-meow-things)
                  ;; default to insert state in shell mode
                  (cl-pushnew '(shell-mode . insert) meow-mode-state-list)
                  ;; disable meow in all magit buffers (otherwise
