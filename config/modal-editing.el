@@ -88,6 +88,7 @@
    '("y" . meow-save)
    '("Y" . meow-sync-grab)
    '("z" . meow-pop-selection)
+   '("Z" . meow-pop-grab)
    '("'" . repeat)
    '("=" . indent-region)
    '("(" . backward-sexp)
