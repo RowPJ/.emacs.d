@@ -103,11 +103,11 @@
   ("n" windmove-down "move-down")
   ("p" windmove-up "move-up")
   ("f" windmove-right "move-right")
+
   ;; switch tabs, relative
   ("TAB" tab-next "next-tab")
   ("<backtab>" (tab-next -1) "prev-tab")
   ("1" (tab-select 1) "select-tab-1")
-
 
   ;;;; swap commands
   ;; move/swap windows
@@ -115,6 +115,7 @@
   ("N" windmove-swap-states-down "swap-down")
   ("P" windmove-swap-states-up "swap-up")
   ("F" windmove-swap-states-right "swap-right")
+
   ;; move tabs
   ("C-<tab>" (tab-move 1) "tab-right")
   ("C-S-<tab>" (tab-move -1) "tab-left")
@@ -122,7 +123,6 @@
   ;; change buffer
   ("g" previous-buffer "prev-buffer")
   ("h" next-buffer "next-buffer")
-
 
   ;;;; creation commands
   ;; open new tab
@@ -137,13 +137,12 @@
   ("t" tab-window-detach "tear-to-tab")
   ("T" tear-off-window "tear-to-frame")
 
-  
   ;; resize window
   ("M-b" (shrink-window-horizontally 10) "shrink-_" :column "Resize")
   ("M-p" (shrink-window 10) "shrink-|")
   ("M-n" (shrink-window -10) "grow-|")
   ("M-f" (shrink-window-horizontally -10) "grow-_")
-  ("=" (balance-windows) "balance") ;should maybe set to + since default binding is "C-x +"
+  ("+" (balance-windows) "balance")
 
 
   ;;;; close commands
@@ -159,9 +158,6 @@
 
   ("r" recursive-edit "recursive-edit" :column "Other")
   ("w" writeroom-mode "writeroom")
-  ("=" writeroom-adjust-width "writeroom-reset-width")
-  ("-" writeroom-decrease-width "writeroom-decrease-width")
-  ("+" writeroom-increase-width "writeroom-increase-width")
   ;; exit without doing anything
   ("q" nil "quit")
   ("RET" nil "quit")
